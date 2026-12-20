@@ -1,0 +1,8 @@
+{
+  "scope": "Milvus 分区向量库 L1 曼哈顿距离近邻检索器，校验分区掩码、nprobe 与 top_k，按最小距离返回最佳命中。",
+  "domain": "nprobe 0..3、top_k 0..2 与分区掩码 1..3 共 36 组向量近邻检索。",
+  "mutant": [
+    "        if d < best_dist {",
+    "        if d <= best_dist {"
+  ]
+}
