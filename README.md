@@ -1,6 +1,6 @@
 # k-db-milvus
 
-K0657 · 向量数据库客户端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0657 · 向量数据库客户端 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Milvus 分区向量库 L1 曼哈顿距离近邻检索器，校验分区掩码、nprobe 与 top_k，按最小距离返回最佳命中。
 
@@ -11,7 +11,7 @@ Milvus 分区向量库 L1 曼哈顿距离近邻检索器，校验分区掩码、
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import db_milvus;`：
 
 ```sh
-k add kense-labs/k-db-milvus --version "^0.1.0"
+k add kense-labs/k-db-milvus --version "^0.1.1"
 k lock
 k audit
 ```
