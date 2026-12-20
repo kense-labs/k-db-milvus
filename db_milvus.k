@@ -1,7 +1,7 @@
 namespace db_milvus;
 
 import std;
-import .internal.core;
+import .internal.db_milvus_core;
 
 struct VectorCollection {
     nlist: i64     = 4,
@@ -46,7 +46,7 @@ fn search_vectors(c: VectorCollection&, req_id: i64, qx: i64, qy: i64, part_mask
     var best_dist: i64 = 999999;
     for i in 0..c.count {
         if (part_mask & (1 << c.part[i])) == 0 { continue; }
-        let d = core::l1_dist(qx, qy, c.vx[i], c.vy[i]);
+        let d = db_milvus_core::l1_dist(qx, qy, c.vx[i], c.vy[i]);
         cand += 1;
         if d < best_dist {
             best_dist = d;

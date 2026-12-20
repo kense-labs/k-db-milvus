@@ -1,4 +1,4 @@
-namespace core;
+namespace db_milvus_core;
 
 import std;
 
