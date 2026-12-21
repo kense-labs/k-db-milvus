@@ -21,23 +21,23 @@ struct AnnResult {
     nearest_dist: i64  = -1,
 }
 
-fn milvus_diagnostic(rc: i64) -> const u8[:] {
+inline fn milvus_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid nprobe, top_k, or partition mask";
 }
 
-fn insert_vec(c: VectorCollection&, id: i64, part: i64, x: i64, y: i64) -> bool {
+inline fn insert_vec(c: VectorCollection&, id: i64, part: i64, x: i64, y: i64) -> bool {
     if c.count >= 16 || id <= 0 || part < 0 || part >= 4 { return false; }
     let i = c.count;
-    c.ids[i] = id;
-    c.part[i] = part;
-    c.vx[i] = x;
-    c.vy[i] = y;
+    c.ids[(i) & 15] = id;
+    c.part[(i) & 15] = part;
+    c.vx[(i) & 15] = x;
+    c.vy[(i) & 15] = y;
     c.count = i + 1;
     return true;
 }
 
-fn search_vectors(c: VectorCollection&, req_id: i64, qx: i64, qy: i64, part_mask: i64, nprobe: i64, top_k: i64) -> AnnResult {
+inline fn search_vectors(c: VectorCollection&, req_id: i64, qx: i64, qy: i64, part_mask: i64, nprobe: i64, top_k: i64) -> AnnResult {
     if req_id <= 0 || part_mask <= 0 || nprobe <= 0 || nprobe > c.nlist || top_k <= 0 {
         return AnnResult { ok: false, rc: 1, req_id: req_id, nearest_id: -1, nearest_dist: -1, .. };
     }
@@ -45,12 +45,12 @@ fn search_vectors(c: VectorCollection&, req_id: i64, qx: i64, qy: i64, part_mask
     var best_id:   i64 = -1;
     var best_dist: i64 = 999999;
     for i in 0..c.count {
-        if (part_mask & (1 << c.part[i])) == 0 { continue; }
-        let d = db_milvus_core::l1_dist(qx, qy, c.vx[i], c.vy[i]);
+        if (part_mask & (1 << c.part[(i) & 15])) == 0 { continue; }
+        let d = db_milvus_core::l1_dist(qx, qy, c.vx[(i) & 15], c.vy[(i) & 15]);
         cand += 1;
         if d < best_dist {
             best_dist = d;
-            best_id = c.ids[i];
+            best_id = c.ids[(i) & 15];
         }
     }
     let ret = if cand < top_k { cand } else { top_k };
